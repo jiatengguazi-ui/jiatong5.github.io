@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DREAMCORE SYSTEM</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Helvetica, Arial, sans-serif;
+}
+
+body{
+background:black;
+overflow:hidden;
+height:100vh;
+color:white;
+}
+
+/* 视频背景 */
+
+video{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(1.12);
+min-width:100%;
+min-height:100%;
+object-fit:cover;
+z-index:-4;
+filter:brightness(0.8) contrast(1.2) blur(1px);
+}
+
+/* 梦核渐变 */
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:radial-gradient(circle,#ff00aa44,#000000cc);
+z-index:-3;
+}
+
+/* VHS扫描线 */
+
+.scan{
+position:absolute;
+width:100%;
+height:100%;
+background:repeating-linear-gradient(
+to bottom,
+rgba(255,255,255,0.05) 0px,
+rgba(255,255,255,0.05) 1px,
+transparent 2px,
+transparent 4px
+);
+mix-blend-mode:overlay;
+pointer-events:none;
+}
+
+/* 标题 */
+
+.title{
+position:absolute;
+top:42%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:90px;
+letter-spacing:15px;
+color:#ff9ce6;
+text-shadow:
+0 0 10px #ff00c8,
+0 0 40px #ff00c8,
+0 0 80px #ff00c8;
+animation:glitch 3s infinite;
+}
+
+@keyframes glitch{
+0%{transform:translate(-50%,-50%)}
+25%{transform:translate(-49%,-51%)}
+50%{transform:translate(-50%,-50%)}
+75%{transform:translate(-51%,-49%)}
+}
+
+/* dreamcore文字 */
+
+.text{
+position:absolute;
+font-size:14px;
+letter-spacing:3px;
+color:#ffb3f0;
+opacity:0.8;
+animation:float 8s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+
+/* 粒子 */
+
+.particle{
+position:absolute;
+width:3px;
+height:3px;
+background:#ff5ed1;
+border-radius:50%;
+opacity:0.7;
+animation:rise linear infinite;
+}
+
+@keyframes rise{
+0%{transform:translateY(0)}
+100%{transform:translateY(-110vh)}
+}
+
+/* 鼠标光圈 */
+
+.cursor{
+position:absolute;
+width:260px;
+height:260px;
+border-radius:50%;
+background:radial-gradient(circle,#ff6bd544,transparent);
+pointer-events:none;
+mix-blend-mode:screen;
+transform:translate(-50%,-50%);
+}
+
+.footer{
+position:absolute;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+font-size:12px;
+letter-spacing:4px;
+color:#ffc8f4;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 视频 -->
+
+<video autoplay muted loop playsinline>
+<source src="https://files.catbox.moe/8w2tcg.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="scan"></div>
+
+<div class="title">DREAM</div>
+
+<div class="text" style="top:20%;left:10%">memory loading...</div>
+<div class="text" style="top:70%;left:80%">human + machine</div>
+<div class="text" style="top:85%;left:20%">touch the future</div>
+<div class="text" style="top:30%;left:75%">dream protocol</div>
+
+<div class="footer">
+JIATONG DREAM ARCHIVE 2026
+</div>
+
+<div class="cursor" id="cursor"></div>
+
+<script>
+
+/* 鼠标光 */
+
+const cursor = document.getElementById("cursor")
+
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px"
+cursor.style.top=e.clientY+"px"
+})
+
+/* 粒子系统 */
+
+for(let i=0;i<60;i++){
+
+let p=document.createElement("div")
+p.className="particle"
+
+p.style.left=Math.random()*100+"%"
+p.style.bottom="-10px"
+p.style.animationDuration=(6+Math.random()*10)+"s"
+
+document.body.appendChild(p)
+
+}
+
+</script>
+
+</body>
+</html>
